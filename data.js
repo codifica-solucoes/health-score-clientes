@@ -1,0 +1,27 @@
+/*
+ * Carteira fictícia de clientes de um software por assinatura.
+ * Todos os nomes, números e situações foram inventados para demonstração.
+ *
+ * logins: logins por semana nas últimas 8 semanas (a última é a semana atual).
+ * renovacao: dias até a renovação do contrato.
+ * ultimoContato: dias desde a última conversa com o time de Customer Success.
+ * nps: última nota de NPS do cliente (-100 a 100), ou null se não respondeu.
+ */
+window.CLIENTES = [
+  { id: "C-201", nome: "Rede Trigal Panificadora", segmento: "Varejo de alimentos", plano: "Profissional", mrr: 4800, licencas: 40, ativos: 37, modulos: [5, 6], logins: [210, 220, 215, 230, 228, 235, 240, 238], chamadosAbertos: 1, chamadosCriticos: 0, chamados90d: 6, nps: 60, ultimoContato: 12, renovacao: 210, csm: "Marina Couto" },
+  { id: "C-202", nome: "Transportes Rota Sul", segmento: "Logística", plano: "Empresarial", mrr: 9200, licencas: 60, ativos: 22, modulos: [3, 8], logins: [180, 170, 150, 140, 120, 110, 95, 90], chamadosAbertos: 5, chamadosCriticos: 1, chamados90d: 21, nps: -20, ultimoContato: 41, renovacao: 48, csm: "Diego Prado" },
+  { id: "C-203", nome: "Colégio Horizonte", segmento: "Educação", plano: "Essencial", mrr: 1900, licencas: 25, ativos: 21, modulos: [3, 4], logins: [90, 95, 88, 100, 104, 98, 110, 115], chamadosAbertos: 0, chamadosCriticos: 0, chamados90d: 3, nps: 70, ultimoContato: 20, renovacao: 290, csm: "Marina Couto" },
+  { id: "C-204", nome: "Grupo Istmo Distribuidora", segmento: "Distribuição", plano: "Empresarial", mrr: 8700, licencas: 55, ativos: 41, modulos: [5, 8], logins: [200, 205, 190, 198, 185, 180, 176, 170], chamadosAbertos: 2, chamadosCriticos: 0, chamados90d: 11, nps: 30, ultimoContato: 66, renovacao: 75, csm: "Lucía Herrera" },
+  { id: "C-205", nome: "Clínica Vida Plena", segmento: "Saúde", plano: "Profissional", mrr: 2600, licencas: 18, ativos: 9, modulos: [2, 5], logins: [70, 64, 60, 52, 50, 41, 38, 36], chamadosAbertos: 4, chamadosCriticos: 1, chamados90d: 14, nps: -10, ultimoContato: 9, renovacao: 33, csm: "Diego Prado" },
+  { id: "C-206", nome: "Cooperativa Café Alto", segmento: "Agronegócio", plano: "Profissional", mrr: 3900, licencas: 30, ativos: 26, modulos: [4, 6], logins: [120, 118, 125, 130, 128, 126, 131, 129], chamadosAbertos: 1, chamadosCriticos: 0, chamados90d: 5, nps: 50, ultimoContato: 28, renovacao: 150, csm: "Lucía Herrera" },
+  { id: "C-207", nome: "Hotel Brisa Caribe", segmento: "Hotelaria", plano: "Profissional", mrr: 3100, licencas: 22, ativos: 19, modulos: [4, 5], logins: [80, 85, 92, 96, 101, 104, 110, 112], chamadosAbertos: 0, chamadosCriticos: 0, chamados90d: 2, nps: 80, ultimoContato: 15, renovacao: 320, csm: "Lucía Herrera" },
+  { id: "C-208", nome: "Metalúrgica Forja Nova", segmento: "Indústria", plano: "Empresarial", mrr: 11500, licencas: 75, ativos: 44, modulos: [4, 8], logins: [260, 255, 250, 238, 230, 226, 215, 210], chamadosAbertos: 3, chamadosCriticos: 0, chamados90d: 16, nps: 10, ultimoContato: 95, renovacao: 62, csm: "André Lima" },
+  { id: "C-209", nome: "Farmácias Bem Estar", segmento: "Varejo", plano: "Empresarial", mrr: 12400, licencas: 90, ativos: 71, modulos: [6, 8], logins: [330, 335, 340, 338, 350, 352, 349, 355], chamadosAbertos: 2, chamadosCriticos: 0, chamados90d: 9, nps: 40, ultimoContato: 22, renovacao: 120, csm: "André Lima" },
+  { id: "C-210", nome: "Construtora Base Firme", segmento: "Construção", plano: "Profissional", mrr: 3500, licencas: 35, ativos: 30, modulos: [4, 6], logins: [140, 138, 142, 150, 148, 152, 160, 158], chamadosAbertos: 0, chamadosCriticos: 0, chamados90d: 4, nps: null, ultimoContato: 35, renovacao: 260, csm: "Marina Couto" },
+  { id: "C-211", nome: "Escola de Idiomas Puente", segmento: "Educação", plano: "Essencial", mrr: 1400, licencas: 15, ativos: 8, modulos: [2, 4], logins: [40, 42, 38, 36, 33, 30, 31, 28], chamadosAbertos: 1, chamadosCriticos: 0, chamados90d: 4, nps: null, ultimoContato: 72, renovacao: 25, csm: "Diego Prado" },
+  { id: "C-212", nome: "Laticínios Serra Verde", segmento: "Indústria", plano: "Profissional", mrr: 4200, licencas: 28, ativos: 25, modulos: [5, 6], logins: [115, 118, 120, 117, 122, 126, 124, 128], chamadosAbertos: 1, chamadosCriticos: 0, chamados90d: 5, nps: 60, ultimoContato: 18, renovacao: 180, csm: "André Lima" },
+  { id: "C-213", nome: "Ótica Ver Bem", segmento: "Varejo", plano: "Essencial", mrr: 1200, licencas: 10, ativos: 7, modulos: [2, 3], logins: [30, 31, 29, 27, 30, 28, 26, 25], chamadosAbertos: 0, chamadosCriticos: 0, chamados90d: 2, nps: 20, ultimoContato: 58, renovacao: 90, csm: "Marina Couto" },
+  { id: "C-214", nome: "Agência Viaje Mais", segmento: "Turismo", plano: "Profissional", mrr: 2800, licencas: 20, ativos: 17, modulos: [3, 5], logins: [70, 72, 75, 74, 78, 80, 79, 82], chamadosAbertos: 2, chamadosCriticos: 0, chamados90d: 8, nps: 30, ultimoContato: 30, renovacao: 55, csm: "Lucía Herrera" },
+  { id: "C-215", nome: "Academia Movimento", segmento: "Serviços", plano: "Essencial", mrr: 900, licencas: 8, ativos: 3, modulos: [1, 3], logins: [20, 18, 15, 12, 10, 9, 7, 6], chamadosAbertos: 0, chamadosCriticos: 0, chamados90d: 1, nps: null, ultimoContato: 110, renovacao: 18, csm: "Diego Prado" },
+  { id: "C-216", nome: "Indústria Têxtil Fio Forte", segmento: "Indústria", plano: "Empresarial", mrr: 10800, licencas: 70, ativos: 63, modulos: [7, 8], logins: [300, 310, 305, 315, 320, 318, 325, 330], chamadosAbertos: 2, chamadosCriticos: 0, chamados90d: 10, nps: 50, ultimoContato: 14, renovacao: 240, csm: "André Lima" }
+];

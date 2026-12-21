@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Health score de clientes · Customer Success</title>
+  <meta name="description" content="Nota de saúde por cliente a partir de uso, tendência, chamados, relacionamento e módulos em uso, com fila de prioridade por renovação. Projeto de portfólio com dados fictícios.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tema.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="app">
+  <nav class="lado" aria-label="Navegação">
+    <p class="lado__marca"><span class="lado__logo" aria-hidden="true">HS</span>Health score</p>
+    <ul>
+      <li><a href="#dist-titulo" aria-current="page">Visão geral</a></li>
+      <li><a href="#fila-titulo">Fila de prioridade <span class="lado__cont" id="lado-fila"></span></a></li>
+      <li><a href="#todos-titulo">Todos os clientes</a></li>
+      <li><a href="#pesos-titulo">Cálculo da nota</a></li>
+    </ul>
+    <p class="lado__rodape">Dados fictícios para demonstração</p>
+  </nav>
+  <div class="app__corpo">
+
+  <header class="topo">
+    <h1>Health score de clientes</h1>
+    <p class="topo__lead">Uma nota de 0 a 100 para cada cliente, feita de cinco sinais que dá para explicar numa reunião. Quem está mal e renova primeiro aparece no topo da fila.</p>
+    <p class="topo__aviso">Carteira fictícia, criada para demonstração.</p>
+  </header>
+  <dl class="resumo" id="resumo" aria-label="Resumo da carteira"></dl>
+
+  <div class="grade" id="conteudo">
+    <main>
+      <section aria-labelledby="dist-titulo" class="bloco">
+        <h2 id="dist-titulo">Distribuição da carteira</h2>
+        <p class="bloco__nota">Cada bloco é um cliente, agrupado por faixa de nota. Clique para abrir a ficha.</p>
+        <div class="dist" id="dist"></div>
+      </section>
+
+      <section aria-labelledby="fila-titulo" class="bloco">
+        <h2 id="fila-titulo">Fila de prioridade</h2>
+        <p class="bloco__nota">Clientes abaixo de 75 pontos, ordenados pela distância da nota até 75, pela proximidade da renovação e pela receita.</p>
+        <ol class="fila" id="fila"></ol>
+      </section>
+
+      <section aria-labelledby="todos-titulo" class="bloco">
+        <div class="bloco__cab">
+          <h2 id="todos-titulo">Todos os clientes</h2>
+          <label class="busca">
+            <span>Buscar cliente</span>
+            <input type="search" id="busca" autocomplete="off">
+          </label>
+        </div>
+        <div class="rolagem">
+          <table class="tabela" id="tabela">
+            <thead>
+              <tr>
+                <th scope="col" data-ordem="nome"><button type="button">Cliente</button></th>
+                <th scope="col" data-ordem="score" aria-sort="ascending"><button type="button">Nota</button></th>
+                <th scope="col" data-ordem="adocao" class="num"><button type="button">Adoção</button></th>
+                <th scope="col" data-ordem="variacao"><button type="button">Uso (8 semanas)</button></th>
+                <th scope="col" data-ordem="chamadosAbertos" class="num"><button type="button">Chamados</button></th>
+                <th scope="col" data-ordem="ultimoContato" class="num"><button type="button">Último contato</button></th>
+                <th scope="col" data-ordem="renovacao" class="num"><button type="button">Renova em</button></th>
+                <th scope="col" data-ordem="mrr" class="num"><button type="button">Receita/mês</button></th>
+              </tr>
+            </thead>
+            <tbody id="linhas"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <aside class="pesos" aria-labelledby="pesos-titulo">
+      <h2 id="pesos-titulo">Cálculo da nota</h2>
+      <p class="bloco__nota">Ajuste o peso de cada sinal e veja a carteira se reorganizar.</p>
+      <form id="form-pesos" onsubmit="return false"></form>
+      <p class="pesos__total" id="pesos-total" aria-live="polite"></p>
+      <button type="button" class="botao" id="restaurar">Restaurar pesos</button>
+      <details class="pesos__regras">
+        <summary>Fórmula de cada sinal</summary>
+        <dl>
+          <dt>Adoção</dt>
+          <dd>Usuários ativos nos últimos 30 dias divididos pelas licenças contratadas.</dd>
+          <dt>Tendência de uso</dt>
+          <dd>Logins das últimas 4 semanas comparados às 4 anteriores. Estável vale 70; 10% de alta ou mais vale 100; 30% de queda ou mais vale 0.</dd>
+          <dt>Suporte</dt>
+          <dd>Começa em 100. Perde 10 por chamado aberto, 30 por chamado crítico e 3 por chamado acima de 6 nos últimos 90 dias.</dd>
+          <dt>Relacionamento</dt>
+          <dd>Média entre o NPS convertido para 0 a 100 (sem resposta vale 50) e a recência da última conversa: até 30 dias vale 100, até 60 vale 65, até 90 vale 35, depois disso 10.</dd>
+          <dt>Módulos em uso</dt>
+          <dd>Módulos usados divididos pelos módulos contratados.</dd>
+          <dt>Faixas</dt>
+          <dd>75 ou mais é saudável, de 50 a 74 pede atenção, abaixo de 50 é risco.</dd>
+        </dl>
+      </details>
+    </aside>
+  </div>
+
+  <footer class="rodape">
+    <p>Projeto de portfólio de <a href="https://github.com/codifica-solucoes">Stephanny</a>. Clientes, pessoas e números são inventados. HTML, CSS e JavaScript, sem dependências.</p>
+  </footer>
+  </div>
+  </div>
+
+  <dialog class="ficha" id="ficha" aria-labelledby="ficha-titulo">
+    <div id="ficha-corpo"></div>
+  </dialog>
+
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
